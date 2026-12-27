@@ -1,0 +1,31 @@
+name: Windows beta smoke tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify package checksum
+        shell: pwsh
+        run: |
+          $line = Get-Content distribution/SHA256SUMS.txt | Select-Object -First 1
+          $expected = ($line -split '\s+')[0]
+          $actual = (Get-FileHash distribution/Local-AI-Setup-Doctor-0.4.0-beta.1.zip -Algorithm SHA256).Hash.ToLower()
+          if ($actual -ne $expected) { throw "ZIP checksum mismatch" }
+      - name: Extract and run simulated-service smoke test
+        shell: pwsh
+        run: |
+          Expand-Archive distribution/Local-AI-Setup-Doctor-0.4.0-beta.1.zip extracted
+          Push-Location extracted/Local-AI-Setup-Doctor-0.4.0-beta.1
+          node --check server.js
+          node --check public/app.js
+          node tests/smoke-test.js
+          Pop-Location
