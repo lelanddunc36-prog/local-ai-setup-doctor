@@ -2,7 +2,7 @@
 
 **Windows-first local diagnostics for Ollama and n8n.**
 
-> **Beta download temporarily withheld.** During final verification, the ZIP currently stored in this repository failed its integrity check. Do not download or run that archive. The local build is intact; a corrected public archive will be posted after its checksum and ZIP structure are verified.
+> **Public beta download:** [Download Local AI Setup Doctor 0.4.0-beta.1 (Windows ZIP)](https://github.com/user-attachments/files/36880357/Local-AI-Setup-Doctor-0.4.0-beta.1.1.zip). This is an early prerelease for evaluation.
 
 ## What the beta is designed to check
 
@@ -22,10 +22,10 @@
 
 ## Beta limitations
 
-This is an early beta. The included smoke tests use simulated Ollama and n8n services. Broad Windows compatibility has not yet been established. A passing health check does not prove that a particular workflow will execute successfully. It is a diagnostic helper, not an automatic repair tool or security scanner.
+This is an early beta. Included smoke tests use simulated Ollama and n8n services in the build environment. Broad Windows compatibility has not yet been established. A passing health check does not prove that a particular workflow will execute successfully. This is a diagnostic helper, not an automatic repair tool or security scanner.
 
 ## Feedback
 
 Please report reproducible bugs with Windows, Node.js, Ollama, and n8n versions. Redact diagnostic details. Never attach tokens, passwords, cookies, raw private workflow exports, or customer information.
 
-This is a free prerelease for evaluation. Paid checkout and Pro features are not included.
+This is a free prerelease for evaluation. Paid checkout, Pro features, and license-key activation are not included.
